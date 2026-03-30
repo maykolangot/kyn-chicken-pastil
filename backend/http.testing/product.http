@@ -1,0 +1,91 @@
+### =====================================
+### BASE URL
+### =====================================
+@baseUrl = http://localhost:3000/api
+
+
+
+### =====================================
+### LOGIN AS OWNER
+### =====================================
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "username": "owner",
+  "password": "admin123"
+}
+
+### =====================================
+### SAVE TOKEN MANUALLY AFTER LOGIN
+### (copy token here)
+### =====================================
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6Ik9XTkVSIiwiaWF0IjoxNzc0NjM0MzEyfQ.23_H3gQQxtbMAkrT1fNE6chkQfAviG9pN3vmHs_ejUg
+
+
+
+### =====================================
+### LOGIN AS CASHIER
+### =====================================
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "username": "cashier1",
+  "password": "123456"
+}
+
+
+
+### =====================================
+### CREATE ORDER (CASHIER)
+### =====================================
+POST {{baseUrl}}/orders
+Authorization: Bearer {{token}}
+
+### =====================================
+### ADD ITEM
+### =====================================
+POST {{baseUrl}}/orders/1/items
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "productId": 1,
+  "quantity": 2
+}
+
+### =====================================
+### SET TAX
+### =====================================
+PATCH {{baseUrl}}/orders/1/tax
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "taxType": 12
+}
+
+### =====================================
+### COMPUTE TOTAL
+### =====================================
+GET {{baseUrl}}/orders/1/total
+Authorization: Bearer {{token}}
+
+### =====================================
+### UPDATE STATUS
+### =====================================
+PATCH {{baseUrl}}/orders/1/status
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "status": "SERVED"
+}
+
+### =====================================
+### VIEW MY ORDERS
+### =====================================
+GET {{baseUrl}}/orders/my
+Authorization: Bearer {{token}}
+

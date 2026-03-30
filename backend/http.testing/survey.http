@@ -1,0 +1,80 @@
+### =====================================
+### BASE URL
+### =====================================
+@baseUrl = http://localhost:3000/api
+
+
+
+### =====================================
+### LOGIN AS OWNER
+### =====================================
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "username": "owner",
+  "password": "admin123"
+}
+
+### =====================================
+### SAVE TOKEN MANUALLY AFTER LOGIN
+### (copy token here)
+### =====================================
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6Ik9XTkVSIiwiaWF0IjoxNzc0ODg4MzQ3fQ.iFpa0Wk0l_1cFosB2qxevyIBco8hoT8JzqCnjsgbEIw
+
+
+
+### =====================================
+### LOGIN AS CASHIER
+### =====================================
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "username": "cashier1",
+  "password": "123456"
+}
+
+
+
+### =====================================
+### SUBMIT SURVEY (PUBLIC)
+### =====================================
+POST {{baseUrl}}/surveys
+Content-Type: application/json
+
+{
+  "orderId": 8,
+  "rating": 5,
+  "feedback": "Masarap and mabilis service!"
+}
+
+### =====================================
+### SUBMIT DUPLICATE (SHOULD FAIL)
+### =====================================
+POST {{baseUrl}}/surveys
+Content-Type: application/json
+
+{
+  "receiptNumber": 1,
+  "rating": 4,
+  "feedback": "Try again"
+}
+
+### =====================================
+### INVALID RECEIPT (SHOULD FAIL)
+### =====================================
+POST {{baseUrl}}/surveys
+Content-Type: application/json
+
+{
+  "receiptNumber": 999,
+  "rating": 5,
+  "feedback": "Invalid test"
+}
+
+### =====================================
+### VIEW ALL SURVEYS (OWNER ONLY)
+### =====================================
+GET {{baseUrl}}/surveys
+Authorization: Bearer {{token}}

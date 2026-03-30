@@ -1,0 +1,260 @@
+### =====================================
+### BASE URL
+### =====================================
+@baseUrl = http://localhost:3000/api
+
+### =====================================
+### LOGIN AS OWNER
+### =====================================
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "username": "owner",
+  "password": "admin123"
+}
+
+### =====================================
+### SAVE TOKEN MANUALLY AFTER LOGIN
+### (copy token here)
+### =====================================
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6Miwicm9sZSI6IkNBU0hJRVIiLCJpYXQiOjE3NzQ2MzI3MjB9.vnHQC_93Rhjwz3NpDUFZSZO09LcmxWE978VpX7EtKTw
+### =====================================
+### CREATE CASHIER (OWNER ONLY)
+### =====================================
+POST {{baseUrl}}/auth/register-cashier
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "username": "cashier1",
+  "password": "123456"
+}
+
+### =====================================
+### LOGIN AS CASHIER
+### =====================================
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "username": "cashier1",
+  "password": "123456"
+}
+
+### =====================================
+### TEST WITHOUT TOKEN (SHOULD FAIL)
+### =====================================
+POST {{baseUrl}}/auth/register-cashier
+Content-Type: application/json
+
+{
+  "username": "cashier2",
+  "password": "123456"
+}
+
+### =====================================
+### TEST WITH CASHIER TOKEN (SHOULD FAIL)
+### =====================================
+POST {{baseUrl}}/auth/register-cashier
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "username": "cashier2",
+  "password": "123456"
+}
+
+
+
+
+
+
+
+
+### =====================================
+### CREATE PRODUCT (OWNER)
+### =====================================
+POST {{baseUrl}}/products
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "name": "Chicken Pastil",
+  "price": 50
+}
+
+### =====================================
+### GET PRODUCTS (ALL USERS)
+### =====================================
+GET {{baseUrl}}/products
+Authorization: Bearer {{token}}
+
+### =====================================
+### UPDATE PRODUCT PRICE (OWNER)
+### =====================================
+PATCH {{baseUrl}}/products/1/price
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "newPrice": 60
+}
+
+
+
+### =====================================
+### CREATE ORDER (CASHIER)
+### =====================================
+POST {{baseUrl}}/orders
+Authorization: Bearer {{token}}
+
+### =====================================
+### ADD ITEM
+### =====================================
+POST {{baseUrl}}/orders/1/items
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "productId": 1,
+  "quantity": 2
+}
+
+### =====================================
+### SET TAX
+### =====================================
+PATCH {{baseUrl}}/orders/1/tax
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "taxType": 12
+}
+
+### =====================================
+### COMPUTE TOTAL
+### =====================================
+GET {{baseUrl}}/orders/1/total
+Authorization: Bearer {{token}}
+
+### =====================================
+### UPDATE STATUS
+### =====================================
+PATCH {{baseUrl}}/orders/1/status
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "status": "SERVED"
+}
+
+### =====================================
+### VIEW MY ORDERS
+### =====================================
+GET {{baseUrl}}/orders/my
+Authorization: Bearer {{token}}
+
+
+
+
+
+
+
+### ORDERS
+### =====================================
+### CREATE ORDER (CASHIER)
+### =====================================
+POST {{baseUrl}}/orders
+Authorization: Bearer {{token}}
+
+### =====================================
+### ADD ITEM
+### =====================================
+POST {{baseUrl}}/orders/1/items
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "productId": 1,
+  "quantity": 2
+}
+
+### =====================================
+### SET TAX
+### =====================================
+PATCH {{baseUrl}}/orders/1/tax
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "taxType": 12
+}
+
+### =====================================
+### COMPUTE TOTAL
+### =====================================
+GET {{baseUrl}}/orders/1/total
+Authorization: Bearer {{token}}
+
+### =====================================
+### UPDATE STATUS
+### =====================================
+PATCH {{baseUrl}}/orders/1/status
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "status": "SERVED"
+}
+
+### =====================================
+### VIEW MY ORDERS
+### =====================================
+GET {{baseUrl}}/orders/my
+Authorization: Bearer {{token}}
+
+
+
+
+### =====================================
+### SUBMIT SURVEY (PUBLIC)
+### =====================================
+POST {{baseUrl}}/surveys
+Content-Type: application/json
+
+{
+  "orderId": 1,
+  "rating": 5,
+  "feedback": "Masarap and mabilis service!"
+}
+
+### =====================================
+### SUBMIT DUPLICATE (SHOULD FAIL)
+### =====================================
+POST {{baseUrl}}/surveys
+Content-Type: application/json
+
+{
+  "receiptNumber": 1,
+  "rating": 4,
+  "feedback": "Try again"
+}
+
+### =====================================
+### INVALID RECEIPT (SHOULD FAIL)
+### =====================================
+POST {{baseUrl}}/surveys
+Content-Type: application/json
+
+{
+  "receiptNumber": 999,
+  "rating": 5,
+  "feedback": "Invalid test"
+}
+
+### =====================================
+### VIEW ALL SURVEYS (OWNER ONLY)
+### =====================================
+GET {{baseUrl}}/surveys
+Authorization: Bearer {{token}}

@@ -1,0 +1,22 @@
+FROM node:20-slim
+
+WORKDIR /app
+
+COPY package*.json ./
+RUN npm install
+
+COPY . .
+
+# Install OpenSSL (required by Prisma)
+RUN apt-get update && apt-get install -y openssl
+
+# Generate Prisma client
+RUN npx prisma generate
+
+# Copy start script
+COPY start.sh /app/start.sh
+RUN chmod +x /app/start.sh
+
+EXPOSE 3000
+
+CMD ["/app/start.sh"]

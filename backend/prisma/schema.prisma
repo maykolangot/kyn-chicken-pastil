@@ -1,0 +1,95 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  username  String   @unique
+  password  String
+  role      String
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+
+  inventoryLogs InventoryLog[] // <- add this
+  orders        Order[]
+}
+
+model Product {
+  id        Int         @id @default(autoincrement())
+  name      String
+  price     Float
+  createdAt DateTime    @default(now())
+  image     String?
+  OrderItem OrderItem[]
+}
+
+model Order {
+  id          Int      @id @default(autoincrement())
+  cashierId   Int
+  status      String
+  taxType     Int
+  totalAmount Float    @default(0)
+  createdAt   DateTime @default(now())
+
+  items   OrderItem[]
+  surveys Survey[]
+  cashier User        @relation(fields: [cashierId], references: [id])
+}
+
+model Survey {
+  id        Int      @id @default(autoincrement())
+  orderId   Int      @unique
+  rating    Int
+  feedback  String
+  createdAt DateTime @default(now())
+
+  order Order @relation(fields: [orderId], references: [id])
+}
+
+model ProductPriceHistory {
+  id        Int      @id @default(autoincrement())
+  productId Int
+  oldPrice  Float
+  newPrice  Float
+  changedBy Int
+  changedAt DateTime @default(now())
+}
+
+model OrderItem {
+  id        Int   @id @default(autoincrement())
+  orderId   Int
+  productId Int
+  quantity  Int
+  price     Float
+
+  order   Order   @relation(fields: [orderId], references: [id])
+  product Product @relation(fields: [productId], references: [id])
+}
+
+model Ingredient {
+  id        Int      @id @default(autoincrement())
+  name      String   @unique
+  quantity  Float    @default(0) // can be kg, liters, pieces, etc.
+  unit      String // e.g., "kg", "liters", "pcs"
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  logs InventoryLog[] // <- add this
+}
+
+model InventoryLog {
+  id           Int      @id @default(autoincrement())
+  ingredientId Int
+  userId       Int
+  change       Float // positive = added, negative = used
+  note         String?
+  createdAt    DateTime @default(now())
+
+  ingredient Ingredient @relation(fields: [ingredientId], references: [id])
+  user       User       @relation(fields: [userId], references: [id])
+}

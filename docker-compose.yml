@@ -1,0 +1,31 @@
+version: "3.9"
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile.backend
+    container_name: kyn_backend
+    ports:
+      - "3000:3000"
+    volumes:
+      - sqlite_data:/app/prisma
+    environment:
+      DATABASE_URL: file:./prisma/dev.db
+      JWT_SECRET: supersecret
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile.frontend
+    container_name: kyn_frontend
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  sqlite_data:
+    name: pos_sqlite_data

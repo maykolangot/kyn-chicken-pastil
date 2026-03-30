@@ -1,0 +1,41 @@
+### =====================================
+### BASE URL
+### =====================================
+@baseUrl = http://localhost:3000/api
+
+
+
+### =====================================
+### LOGIN AS OWNER
+### =====================================
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "username": "owner",
+  "password": "admin123"
+}
+
+### =====================================
+### SAVE TOKEN MANUALLY AFTER LOGIN
+### (copy token here)
+### =====================================
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6Ik9XTkVSIiwiaWF0IjoxNzc0NjM0NzgwfQ.BAXo-d_ahFHs2B9rcEF0NS7qjuaqILZxpJgl0qn4zgg
+
+### =====================================
+### LOGIN AS CASHIER
+### =====================================
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "username": "cashier1",
+  "password": "123456"
+}
+
+
+### =====================================
+### GET STATISTICS (OWNER)
+### =====================================
+GET {{baseUrl}}/statistics
+Authorization: Bearer {{token}}

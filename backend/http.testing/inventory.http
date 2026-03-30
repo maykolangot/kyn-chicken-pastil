@@ -1,0 +1,100 @@
+### =====================================
+### BASE URL
+### =====================================
+@baseUrl = http://localhost:3000/api
+
+
+
+### =====================================
+### LOGIN AS OWNER
+### =====================================
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "username": "owner",
+  "password": "admin123"
+}
+
+### =====================================
+### SAVE TOKEN MANUALLY AFTER LOGIN
+### (copy token here)
+### =====================================
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6Ik9XTkVSIiwiaWF0IjoxNzc0NjM0MzEyfQ.23_H3gQQxtbMAkrT1fNE6chkQfAviG9pN3vmHs_ejUg
+
+
+
+### =====================================
+### LOGIN AS CASHIER
+### =====================================
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "username": "cashier1",
+  "password": "123456"
+}
+
+
+### =====================================
+### ADD INGREDIENT (OWNER)
+### =====================================
+POST {{baseUrl}}/inventory
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "name": "Chicken",
+  "quantity": 10,
+  "unit": "kg"
+}
+
+### =====================================
+### UPDATE QUANTITY (OWNER)
+### =====================================
+PATCH {{baseUrl}}/inventory/1
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "change": -2,
+  "note": "Used for Order #1"
+}
+
+### =====================================
+### VIEW INVENTORY (ALL)
+### =====================================
+GET {{baseUrl}}/inventory
+Authorization: Bearer {{token}}
+
+### =====================================
+### REQUEST INVENTORY CHECK (CASHIER)
+### =====================================
+POST {{baseUrl}}/inventory/request-check
+Authorization: Bearer {{token}}
+
+
+
+### GET ALL INVENTORY
+GET {{baseUrl}}/inventory
+Authorization: Bearer {{token}}
+
+### GET IN STOCK ITEMS
+GET {{baseUrl}}/inventory?filter=inStock
+Authorization: Bearer {{token}}
+
+### GET LOW STOCK ITEMS
+GET {{baseUrl}}/inventory?filter=lowStock
+Authorization: Bearer {{token}}
+
+### GET OUT OF STOCK ITEMS
+GET {{baseUrl}}/inventory?filter=outOfStock
+Authorization: Bearer {{token}}
+
+### GET INVENTORY SEARCH + FILTER
+GET {{baseUrl}}/inventory?filter=lowStock&search=chicken
+Authorization: Bearer {{token}}
+
+### SEARCH INVENTORY BY NAME
+GET {{baseUrl}}/inventory?search=chi
+Authorization: Bearer {{token}}
